@@ -1,0 +1,10 @@
+@font-face{font-family:Inter;src:url(/Inter-400Regular.woff) format("woff");font-weight:400 549;font-display:swap}
+@font-face{font-family:Inter;src:url(/Inter-700Bold.woff) format("woff");font-weight:550 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100dvh;font:16px Inter,Arial,sans-serif;background:#f2f2f4;color:#19191b;letter-spacing:-.02em}
+article{width:min(92vw,446px);background:white;box-shadow:0 6px 26px #00000007;border:1px solid #e3e3e6;border-radius:20px;padding:clamp(23px,6vw,42px)}
+div{display:flex;align-items:center;font-size:26px;font-weight:700;letter-spacing:-.065em;gap:8px}
+h1{font-size:clamp(1.7rem,5vw,2rem);font-weight:700;letter-spacing:-.06em;line-height:1.13;margin:45px 0 15px}
+p{color:#595960;line-height:1.55;margin-bottom:0}
+a{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;color:white;background:#19191b;border-radius:10px;text-decoration:none;margin-top:30px;font-weight:500}
+a:hover{background:#36363b}a svg{width:21px;height:21px}

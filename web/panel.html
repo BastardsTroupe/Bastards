@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentaciones · Pliego</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/admin/panel.css"></head>
+<body>
+<header class="top">
+  <div class="wordmark"><svg width="32" height="32" viewBox="0 0 34 32" fill="currentColor"><path d="M1 7 11 2v23L1 30zm11.8 0 10-5v23l-10 5zm11.8 0 8.4-4.2v23L24.6 30z"/></svg>Pliego</div>
+  <div class="topnav">
+    <button id="manage" class="selected"><i data-i="stack"></i>Presentaciones</button>
+    <button id="identity"><i data-i="paint"></i>Mi marca</button>
+  </div>
+  <div class="account">
+    <button class="info" id="guide" title="Guía de uso" aria-label="Guía de uso"><i data-i="help"></i></button>
+    <span class="user" id="who"></span>
+    <button id="out" class="info" aria-label="Cerrar sesión" title="Cerrar sesión"><i data-i="exit"></i></button>
+  </div>
+</header>
+<div id="work">
+  <div id="overlay" hidden></div>
+  <aside class="library" id="library">
+    <div class="title-row"><h2>Mis documentos</h2><span id="count"></span><button class="info close-side" aria-label="Cerrar lista" data-close><i data-i="close"></i></button></div>
+    <button class="primary" data-add><i data-i="plus"></i>Subir PDF</button>
+    <nav id="documents" aria-label="Mis documentos"></nav>
+    <a class="local" href="/admin/lector" target="_blank" rel="noopener"><i data-i="book"></i>Lector local</a>
+  </aside>
+  <main>
+    <div class="toolbar">
+      <button class="info" id="show-library" aria-label="Ver documentos"><i data-i="stack"></i></button>
+      <h2>Vista del cliente</h2>
+      <div class="switch" aria-label="Tamaño de vista previa" role="group">
+        <button id="desktop" aria-pressed="true" aria-label="Vista de PC"><i data-i="monitor"></i>PC</button>
+        <button id="mobile" aria-pressed="false" aria-label="Vista de móvil"><i data-i="phone"></i>Móvil</button>
+      </div>
+      <button class="info" id="big" aria-label="Ampliar vista previa" title="Ampliar vista previa"><i data-i="expand"></i></button>
+      <button class="info" id="show-options" aria-label="Configurar presentación"><i data-i="settings"></i></button>
+    </div>
+    <div id="canvas">
+      <div id="loading">Cargando documentos…</div>
+      <div id="blank" hidden>
+        <i data-i="file"></i><h1>Tu primera presentación</h1>
+        <p>Sube un PDF para revisar cómo se verá en el ordenador y en el móvil.</p>
+        <button class="primary" data-add><i data-i="plus"></i>Subir PDF</button>
+      </div>
+      <div id="preview" hidden>
+        <iframe title="Vista previa del cliente" id="frame" src="/admin/previa"></iframe>
+      </div>
+    </div>
+    <div id="bottom"></div>
+  </main>
+  <aside class="inspector" id="options">
+    <div class="title-row"><h2>Presentación</h2><button class="info close-side" data-close aria-label="Cerrar ajustes"><i data-i="close"></i></button></div>
+    <div id="details" hidden>
+      <div class="group">
+        <label for="title">Nombre interno</label>
+        <input id="title" type="text" maxlength="100">
+        <div class="label">Diseño de página</div>
+        <div class="layouts">
+          <button data-layout="auto" aria-pressed="true"><i data-i="auto"></i>Auto</button>
+          <button data-layout="single"><i data-i="one"></i>Una</button>
+          <button data-layout="pairs"><i data-i="two"></i>Doble</button>
+        </div>
+        <p id="layout-note" class="hint"></p>
+        <button id="save" class="outline" hidden>Guardar cambios</button>
+      </div>
+      <div class="group">
+        <div class="label">PDF principal</div>
+        <div class="file"><i data-i="file"></i><div><strong id="file-name"></strong><small id="file-size"></small></div><button id="replace" class="info" aria-label="Reemplazar PDF principal" title="Reemplazar PDF principal"><i data-i="replace"></i></button></div>
+        <div class="label">Versión móvil <span>Opcional</span></div>
+        <div class="file" id="mobile-file" hidden><i data-i="file"></i><div><strong id="phone-name"></strong><small id="phone-size"></small></div><button id="replace-mobile" class="info" aria-label="Reemplazar versión móvil" title="Reemplazar"><i data-i="replace"></i></button><button id="remove-mobile" class="info" aria-label="Retirar versión móvil" title="Retirar"><i data-i="close"></i></button></div>
+        <button id="add-mobile" class="upload"><i data-i="phone"></i>Añadir PDF móvil</button>
+        <p id="mobile-note" class="hint"></p>
+      </div>
+      <div class="group last">
+        <div class="label" id="state"></div>
+        <button class="primary" id="share"><i data-i="link"></i><span>Crear enlace</span></button>
+        <button class="outline" id="see" hidden><i data-i="eye"></i>Ver presentación</button>
+        <button class="text-btn" id="retire" hidden>Desactivar enlace</button>
+      </div>
+    </div>
+    <button id="delete" class="danger" hidden><i data-i="trash"></i>Eliminar presentación</button>
+  </aside>
+</div>
+<div id="busy" hidden role="status">Guardando…</div>
+<div id="toast" hidden role="status"></div>
+<input type="file" hidden id="pdf" accept="application/pdf,.pdf">
+<input type="file" hidden id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp,.svg">
+<dialog id="brand-dialog">
+ <div class="modal-heading"><h2>Mi marca</h2><button class="info" data-dismiss aria-label="Cerrar"><i data-i="close"></i></button></div>
+ <div class="modal-body">
+  <p>Este encabezado aparecerá en todas tus presentaciones, incluidas las que ya compartiste.</p>
+  <div id="brand-test"></div>
+  <label for="brand-name">Nombre</label><input id="brand-name" type="text" maxlength="62">
+  <div class="label">Logotipo</div>
+  <div class="brand-buttons"><button id="change-logo" class="outline"><i data-i="upload"></i>Elegir logo</button><button id="clear-logo" class="text-btn">Quitar logo</button></div>
+  <p class="hint">PNG, JPG, SVG o WebP de hasta 5 MB. Se ajustará sin deformar la imagen.</p>
+  <label class="check"><input type="checkbox" id="hide-name">Mi logo ya incluye el nombre</label>
+  <div class="error" id="brand-error" role="status"></div>
+ </div>
+ <div class="modal-foot"><button class="text-btn" id="reset-brand">Restablecer</button><button class="primary" id="save-brand">Guardar marca</button></div>
+</dialog>
+<dialog id="question">
+ <div class="modal-heading"><h2 id="q-title"></h2><button class="info" data-dismiss aria-label="Cerrar"><i data-i="close"></i></button></div>
+ <div class="modal-body"><p id="q-body"></p><input id="copyable" aria-label="Enlace de presentación" hidden readonly></div>
+ <div class="modal-foot"><button class="text-btn" data-dismiss>Cancelar</button><button id="yes" class="primary">Aceptar</button></div>
+</dialog>
+<dialog id="instructions">
+ <div class="modal-heading"><h2>Cómo presentar un PDF</h2><button class="info" data-dismiss aria-label="Cerrar"><i data-i="close"></i></button></div>
+ <div class="modal-body prose">
+  <p><b>1. Sube el archivo.</b> Al principio, cada PDF es un borrador. El nombre interno solo te ayuda a localizarlo en el panel.</p>
+  <p><b>2. Personaliza el encabezado.</b> En Mi marca puedes cambiar el nombre y el logotipo que verá el cliente.</p>
+  <p><b>3. Revisa las dos pantallas.</b> El visor adapta el tamaño y las páginas enfrentadas. Para cambiar el diseño interno, añade un PDF específico para móvil.</p>
+  <p><b>4. Crea el enlace.</b> Quien lo tenga podrá abrir el documento y compartirlo. Para retirarlo, desactiva el enlace o elimina la presentación. Las copias ya guardadas seguirán existiendo.</p>
+  <p>El lector local abre también HTML, imágenes y texto. Sus archivos se quedan en tu dispositivo.</p>
+  <div id="demo-instructions" hidden></div>
+ </div>
+</dialog>
+<script type="module" src="/admin/panel.js"></script>
+</body></html>
